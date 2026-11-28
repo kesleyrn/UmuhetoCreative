@@ -75,7 +75,7 @@ h4{ font-size: 1.05rem; font-weight: 480; }
 p{ margin: 0 0 1.1em; color: var(--stone); max-width: 60ch; }
 .dark p, .sec--dark p{ color: rgba(246,244,239,0.62); }
 
-em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
+i, em{ font-style: normal; font-family: var(--display); font-weight: 340; }
 
 .lede{
   font-size: clamp(1.05rem, 1.6vw, 1.28rem);
@@ -114,7 +114,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 /* gold word — the signature detail */
 .em-gold{
   font-family: var(--display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 360;
   color: var(--ink);
 }
@@ -265,7 +265,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
   align-items: baseline;
 }
 .wordmark span{
-  font-style: italic;
+  font-style: normal;
   font-weight: 340;
   color: var(--ink);
   margin-left: .18em;
@@ -399,7 +399,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 .nav-toggle{
   display: none;
   background: none; border: 0; cursor: pointer;
-  width: 42px; height: 34px; position: relative;
+  width: 44px; height: 44px; position: relative;
   padding: 0;
 }
 .nav-toggle span{
@@ -407,9 +407,9 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
   background: var(--ink);
   transition: transform .35s var(--ease), opacity .25s ease;
 }
-.nav-toggle span:nth-child(1){ top: 10px; }
-.nav-toggle span:nth-child(2){ top: 17px; }
-.nav-toggle span:nth-child(3){ top: 24px; }
+.nav-toggle span:nth-child(1){ top: 15px; }
+.nav-toggle span:nth-child(2){ top: 22px; }
+.nav-toggle span:nth-child(3){ top: 29px; }
 .nav-toggle.is-open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
 .nav-toggle.is-open span:nth-child(2){ opacity: 0; }
 .nav-toggle.is-open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
@@ -507,7 +507,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 @media (max-width: 640px){
   .nav-row{
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
     gap: 0;
     height: 66px;
   }
@@ -536,7 +536,9 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: .65em;
+  min-height: 44px;
   font-family: var(--body);
   font-size: .78rem;
   font-weight: 600;
@@ -568,7 +570,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 .btn--solid{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .btn--solid:hover{ background: #fff; color: var(--ink); }
 
-.btn--ghost{ color: var(--ink); border-color: var(--line); }
+.btn--ghost{ color: var(--ink); border-color: rgba(17,17,17,0.4); }
 .btn--ghost:hover{ border-color: var(--ink); }
 
 .btn--on-dark{
@@ -579,9 +581,10 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 
 .btn--gold{
   color: var(--ink);
-  border-color: rgba(17,17,17,0.5);
+  background: var(--paper);
+  border-color: var(--paper);
 }
-.btn--gold:hover{ background: var(--ink); color: var(--ink); border-color: var(--ink); }
+.btn--gold:hover{ background: #fff; color: var(--ink); border-color: #fff; }
 
 .btn--xs{ padding: .6em 1.1em; font-size: .68rem; letter-spacing: .18em; }
 .btn--block{ width: 100%; justify-content: center; }
@@ -683,7 +686,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 
 .hero__sub{
   font-family: var(--display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 340;
   font-size: clamp(1.15rem, 2.4vw, 1.7rem);
   color: rgba(246,244,239,0.88);
@@ -803,7 +806,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
   color: var(--ink);
 }
 .marquee__group em{
-  font-style: italic;
+  font-style: normal;
   font-weight: 300;
   color: var(--ink);
 }
@@ -1196,7 +1199,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 .step:last-child{ border-bottom: 1px solid var(--line); }
 .step__num{
   font-family: var(--display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 340;
   font-size: clamp(2rem, 5vw, 3rem);
   color: var(--ink);
@@ -1350,7 +1353,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 }
 .founder-biography__closing p{ max-width: none; margin-bottom: .7rem; color: var(--ink); }
 .founder-biography__closing p:last-child{ margin-bottom: 0; }
-.founder-biography__motto{ font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.3rem); font-style: italic; }
+.founder-biography__motto{ font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.3rem); font-style: normal; }
 @media (max-width: 1100px){
   .about-story__layout{ grid-template-columns: minmax(0, 1fr); }
   .about-story__text, .about-story__slideshow{ grid-column: 1 / -1; }
@@ -1453,7 +1456,7 @@ em i, em{ font-style: italic; font-family: var(--display); font-weight: 340; }
 }
 .pillar .pillar__n{
   font-family: var(--display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 340;
   color: var(--ink);
   font-size: 1rem;
@@ -2023,7 +2026,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .product-view img{ display: block; width: 100%; aspect-ratio: 4/5; object-fit: contain; }
 .design-detail__content{ position: sticky; top: 110px; }
 .design-detail__content h1{ font-size: clamp(2.2rem, 4vw, 3.8rem); margin-bottom: .8rem; }
-.design-detail__reference,.collection-detail__note{ font-size: .82rem; }
+.collection-detail__note{ font-size: .82rem; }
 .design-detail__choose,.design-detail__order{ margin-top: 1rem; }
 .design-detail__colors{ border: 0; padding: 1.25rem 0 0; margin: 1.25rem 0 0; border-top: 1px solid var(--line); }
 .design-detail__colors legend{ font-weight: 600; font-size: .82rem; padding: 0; }

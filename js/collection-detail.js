@@ -155,7 +155,7 @@
     var product = collection.products[productIndex];
     var views = product.images.map(function (file, index) {
       var url = imageUrl(collection, file);
-      return '<button class="product-view" type="button" data-image="' + url + '" data-reference="' + product.name + '" aria-label="View ' + product.name + ' photo ' + (index + 1) + '" aria-pressed="' + (index === 0 ? "true" : "false") + '"><img src="' + url + '" alt="" loading="lazy" decoding="async"></button>';
+      return '<button class="product-view" type="button" data-image="' + url + '" aria-label="View ' + product.name + ' photo ' + (index + 1) + '" aria-pressed="' + (index === 0 ? "true" : "false") + '"><img src="' + url + '" alt="" loading="lazy" decoding="async"></button>';
     }).join("");
     var related = collection.products.map(function (other, index) {
       if (index === productIndex) return "";
@@ -167,7 +167,6 @@
       '<div class="design-detail">' +
         '<div class="design-detail__visual"><img class="design-detail__image" src="' + imageUrl(collection, product.images[0]) + '" alt="' + product.name + ' worn by a UMUHETO Creative client" loading="eager" fetchpriority="high" decoding="async"><div class="product-views" role="group" aria-label="More views of ' + product.name + '">' + views + '</div></div>' +
         '<div class="design-detail__content"><p class="eyebrow">' + product.type + '</p><h1>' + product.name + '</h1><p class="lede">This request refers to the exact outfit shown. The studio can confirm sizing, fabric availability, and order timing.</p>' +
-          '<p class="design-detail__reference">Outfit reference: Inshuti / ' + product.name + '</p>' +
           '<button class="btn btn--solid design-detail__choose" type="button">Choose this outfit</button>' +
           '<fieldset class="design-detail__colors" hidden><legend>Choose a colour</legend><p class="collection-detail__note">The studio will confirm fabric availability for your chosen colour.</p><div class="color-options">' +
             colors.map(function (color) {
@@ -183,7 +182,6 @@
     root.querySelectorAll(".product-view").forEach(function (view) {
       view.addEventListener("click", function () {
         root.querySelector(".design-detail__image").src = view.getAttribute("data-image");
-        root.querySelector(".design-detail__reference").textContent = "Outfit reference: Inshuti / " + view.getAttribute("data-reference");
         root.querySelectorAll(".product-view").forEach(function (button) {
           button.setAttribute("aria-pressed", button === view ? "true" : "false");
         });
@@ -231,7 +229,6 @@
       '<div class="design-detail">' +
         '<div class="design-detail__visual"><img class="design-detail__image" src="' + url + '" alt="' + collection.title + ", " + title + '" loading="eager" fetchpriority="high" decoding="async"></div>' +
         '<div class="design-detail__content"><p class="eyebrow">' + collection.title + '</p><h1>' + title + '</h1><p class="lede">This request refers to the exact look shown here. Other designs are listed separately below.</p>' +
-          '<p class="design-detail__reference">Design reference: ' + fileName + '</p>' +
           '<button class="btn btn--solid design-detail__choose" type="button">Choose this look</button>' +
           '<fieldset class="design-detail__colors" hidden><legend>Choose a colour</legend><p class="collection-detail__note">The studio will confirm fabric availability for your chosen colour.</p><div class="color-options">' +
             colors.map(function (color, index) {
