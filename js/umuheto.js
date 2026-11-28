@@ -204,8 +204,52 @@
             l.style.transitionDelay = "0ms";
           });
         }
+
       });
     }
+
+    var dropdownItems = doc.querySelectorAll(".nav-item--dropdown");
+    dropdownItems.forEach(function (item) {
+      var link = item.querySelector(".nav-dropdown-toggle");
+      if (!link) return;
+
+      link.setAttribute("aria-haspopup", "true");
+      link.setAttribute("aria-expanded", "false");
+
+      link.addEventListener("click", function (event) {
+        if (window.matchMedia("(min-width: 1025px)").matches) {
+          event.preventDefault();
+          var willOpen = !item.classList.contains("is-open");
+          dropdownItems.forEach(function (other) {
+            other.classList.remove("is-open");
+            var otherLink = other.querySelector(".nav-dropdown-toggle");
+            if (otherLink) otherLink.setAttribute("aria-expanded", "false");
+          });
+          item.classList.toggle("is-open", willOpen);
+          link.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        }
+      });
+    });
+
+    doc.addEventListener("click", function (event) {
+      dropdownItems.forEach(function (item) {
+        if (!item.contains(event.target)) {
+          item.classList.remove("is-open");
+          var link = item.querySelector(".nav-dropdown-toggle");
+          if (link) link.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    doc.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        dropdownItems.forEach(function (item) {
+          item.classList.remove("is-open");
+          var link = item.querySelector(".nav-dropdown-toggle");
+          if (link) link.setAttribute("aria-expanded", "false");
+        });
+      }
+    });
 
     /* ============================================================
        REVEAL ON SCROLL — staggered fade + slide

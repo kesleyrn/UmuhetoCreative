@@ -14,7 +14,7 @@
     return "ISHEMA/Umuheto_Creative/" + file;
   }));
 
-  var ngaboFiles = ["Seer_57.JPG.jpeg", "Seer_54.JPG.jpeg", "Seer_59.JPG.jpeg", "Seer_72.JPG.jpeg"];
+  var ngaboFiles = ["Seer_57.JPG.jpeg", "Seer_54.JPG.jpeg", "Seer_59.JPG.jpeg", "Seer_72.JPG.jpeg", "Seer_64.JPG.jpeg"];
 
   var collections = {
     inyota: {
@@ -79,8 +79,17 @@
     "Seer_54.JPG.jpeg": "Ngabo Tracksuit — Green",
     "Seer_59.JPG.jpeg": "Ngabo Tracksuit — White",
     "Seer_72.JPG.jpeg": "Ngabo T-shirt",
-    "3V9A3793.jpg": "Ishema Shirt Dress",
-    "3V9A3975.jpg": "Ishema Look",
+    "Seer_64.JPG.jpeg": "NGABO YISUNZU Jogging Set",
+    "3V9A3804.jpg": "Ishema Printed",
+    "3V9A3888.jpg": "Ishema Printed — Sleeve & Sleeveless",
+    "3V9A4053.jpg": "Ishema with Umwashi",
+    "3V9A4178.jpg": "Ishema Dying",
+    "3V9A4369.jpg": "Ishema Shirt Dress",
+    "DSC09530.jpg": "Ishema Draped",
+    "3V9A9201.jpg.jpeg": "Inyota Look 2",
+    "3V9A9348.jpg.jpeg": "Ishema Drape Kimono",
+    "3V9A3793.jpg": "Ishema Layered Print",
+    "3V9A3975.jpg": "Ishema Print Layered Look",
     "3V9A4345.jpg": "Ishema Shirt Dress",
     "3V9A4376.jpg": "Ishema Shirt Dress",
     "3V9A4104.jpg": "Ishema Umwashi Look",
@@ -272,18 +281,31 @@
     var key = collections[requestedKey] ? requestedKey : collectionAliases[requestedKey];
     var collection = collections[key];
     if (!collection) return;
-    document.title = collection.title + " — UMUHETO Creative";
 
     var requestedDesign = Number(new URLSearchParams(window.location.search).get("design"));
     if (collection.products) {
+      var shopDetailSection = root.closest("#shop-design-detail");
+      if (shopDetailSection) {
+        if (!Number.isInteger(requestedDesign) || requestedDesign < 1 || requestedDesign > collection.products.length) return;
+        renderInshutiDesign(root, collection, requestedDesign - 1);
+        shopDetailSection.hidden = false;
+        var productGrid = document.querySelector("#shop-products");
+        if (productGrid) productGrid.hidden = true;
+        document.title = collection.products[requestedDesign - 1].name + " — UMUHETO Creative";
+        return;
+      }
+
+      document.title = collection.title + " — UMUHETO Creative";
       if (Number.isInteger(requestedDesign) && requestedDesign > 0 && requestedDesign <= collection.products.length) {
         renderInshutiDesign(root, collection, requestedDesign - 1);
       } else {
         renderCatalog(root, collection);
       }
     } else if (Number.isInteger(requestedDesign) && requestedDesign > 0 && requestedDesign <= collection.files.length) {
+      document.title = collection.title + " — UMUHETO Creative";
       renderDesign(root, collection, requestedDesign - 1);
     } else {
+      document.title = collection.title + " — UMUHETO Creative";
       renderCatalog(root, collection);
     }
   }

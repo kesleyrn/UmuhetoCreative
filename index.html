@@ -30,12 +30,27 @@
     <nav class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="index.html" class="nav-link is-current">Home</a></li>
+        <li class="nav-item--dropdown">
+          <a href="pages/shop.html" class="nav-link nav-dropdown-toggle">Shop</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown__group">
+              <span class="nav-dropdown__title">Clothing</span>
+              <a href="pages/shop.html?category=jacket">Jacket</a>
+              <a href="pages/shop.html?category=shirt">Shirt</a>
+              <a href="pages/shop.html?category=t-shirt">T-shirt</a>
+              <a href="pages/shop.html?category=hat">Hat</a>
+            </div>
+            <div class="nav-dropdown__group">
+              <span class="nav-dropdown__title">Accessories</span>
+              <a href="pages/shop.html?category=shoes">Shoes</a>
+              <a href="pages/shop.html?category=inkoni">Inkoni</a>
+            </div>
+          </div>
+        </li>
         <li><a href="pages/about.html" class="nav-link">About us</a></li>
-        <li><a href="pages/collections.html" class="nav-link">Collections</a></li>
-        
-        <li><a href="pages/gallery.html" class="nav-link">Gallery</a></li>
-        <li><a href="pages/shop.html" class="nav-link">Shop</a></li>
-        <li><a href="pages/contact.html" class="nav-link">Contact</a></li>
+        <li><a href="pages/collections.html" class="nav-link">collection</a></li>
+        <li><a href="pages/gallery.html" class="nav-link">Umuheto Icons</a></li>
+        <li><a href="pages/contact.html" class="nav-link">contact us</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -47,12 +62,27 @@
 
 <div class="mobile-menu">
   <a class="mobile-menu__link" href="index.html">Home <em>&mdash; 01</em></a>
-  <a class="mobile-menu__link" href="pages/about.html">About us <em>&mdash; 02</em></a>
-  <a class="mobile-menu__link" href="pages/collections.html">Collections <em>&mdash; 03</em></a>
-  
-  <a class="mobile-menu__link" href="pages/gallery.html">Gallery <em>&mdash; 05</em></a>
-  <a class="mobile-menu__link" href="pages/shop.html">Shop <em>&mdash; 06</em></a>
-  <a class="mobile-menu__link" href="pages/contact.html">Contact <em>&mdash; 07</em></a>
+  <details class="mobile-shop">
+    <summary class="mobile-menu__link">Shop <em>&mdash; 02</em></summary>
+    <div class="mobile-shop__groups">
+      <div>
+        <span>Clothing</span>
+        <a href="pages/shop.html?category=jacket">Jacket</a>
+        <a href="pages/shop.html?category=shirt">Shirt</a>
+        <a href="pages/shop.html?category=t-shirt">T-shirt</a>
+        <a href="pages/shop.html?category=hat">Hat</a>
+      </div>
+      <div>
+        <span>Accessories</span>
+        <a href="pages/shop.html?category=shoes">Shoes</a>
+        <a href="pages/shop.html?category=inkoni">Inkoni</a>
+      </div>
+    </div>
+  </details>
+  <a class="mobile-menu__link" href="pages/about.html">About us <em>&mdash; 03</em></a>
+  <a class="mobile-menu__link" href="pages/collections.html">collection <em>&mdash; 04</em></a>
+  <a class="mobile-menu__link" href="pages/gallery.html">Umuheto Icons <em>&mdash; 05</em></a>
+  <a class="mobile-menu__link" href="pages/contact.html">contact us <em>&mdash; 06</em></a>
   <p class="mobile-menu__note">Zaria Court House, Remera &mdash; <a href="tel:+250799658607">+250 799 658 607</a></p>
 </div>
 
@@ -87,215 +117,55 @@
   </section>
 
   <!-- ======================= FEATURED LOOKS ======================= -->
-  <section class="sec">
+  <section class="sec home-featured">
     <div class="wrap">
-      <div class="section-head">
+      <header class="section-head" data-reveal-group>
         <div>
-          <p class="eyebrow">Shop the collection</p>
-          <h2>Find your look.</h2>
+          <p class="eyebrow" data-reveal>Shop selected looks</p>
+          <h2 data-reveal>Find a look that feels like you.</h2>
         </div>
-        <a href="pages/shop.html" class="u-line">Browse all <span class="arrow">&rarr;</span></a>
-      </div>
-      <div class="grid grid--4" data-reveal-group>
+        <a href="pages/shop.html" class="u-line" data-reveal>View all looks <span class="arrow">&rarr;</span></a>
+      </header>
+      <div class="grid home-featured-grid" data-reveal-group>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=61" aria-label="View Ishema Shirt Dress" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/3V9A3793.jpg')">
-            <span class="card__tag">Dress</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Women</span>
-            <h3>Ishema Shirt Dress</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=61" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Inyota.html?design=67" aria-label="View Ishema Printed" data-lazy-background="url('Images/Optimized/Collection/display/Inyota/ISHEMA/Umuheto_Creative/3V9A3804.jpg')"><span class="card__tag">Printed</span></a>
+          <div class="card__body"><span class="card__meta">Ishema</span><h3>Ishema Printed</h3><a href="pages/Subpages/Inyota.html?design=67" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/shop.html?design=2" aria-label="View Ingabo Jacket" data-lazy-background="url('Images/Collection/Inshuti%20Shirt/Ingabo%20jacket%20is%20available%20in%20the%20store%20get%20yours%20%F0%9F%8F%B9%F0%9F%8E%AF%F0%9F%9B%8D%EF%B8%8F%23madeinrwanda%F0%9F%87%B7%F0%9F%87%BC%20%23jacket%20%23.jpg')">
-            <span class="card__tag card__tag--dark">Jacket</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Menswear</span>
-            <h3>Ingabo Jacket</h3>
-            <a href="pages/shop.html?design=2" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Inyota.html?design=81" aria-label="View Ishema Printed Sleeve and Sleeveless" data-lazy-background="url('Images/Optimized/Collection/display/Inyota/ISHEMA/Umuheto_Creative/3V9A3888.jpg')"><span class="card__tag">Sleeve &amp; sleeveless</span></a>
+          <div class="card__body"><span class="card__meta">Ishema</span><h3>Ishema Printed Sleeve &amp; Sleeveless</h3><a href="pages/Subpages/Inyota.html?design=81" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Ceremonial.html?design=1" aria-label="View ISOÔKO ceremonial look one" data-lazy-background="url('Images/Collection/Celemonial/IMG_0964.JPG.jpeg')">
-            <span class="card__tag">Ceremony</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">ISOÔKO</span>
-            <h3>Ceremonial Look 01</h3>
-            <a href="pages/Subpages/Collection-Ceremonial.html?design=1" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Inyota.html?design=109" aria-label="View Ishema with Umwashi" data-lazy-background="url('Images/Optimized/Collection/display/Inyota/ISHEMA/Umuheto_Creative/3V9A4053.jpg')"><span class="card__tag card__tag--dark">Umwashi</span></a>
+          <div class="card__body"><span class="card__meta">Ishema</span><h3>Ishema with Umwashi</h3><a href="pages/Subpages/Inyota.html?design=109" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=93" aria-label="View Ishema Look" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/3V9A3975.jpg')">
-            <span class="card__tag">Layered</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Menswear</span>
-            <h3>Ishema Look</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=93" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Inyota.html?design=146" aria-label="View Ishema Dying" data-lazy-background="url('Images/Optimized/Collection/display/Inyota/ISHEMA/Umuheto_Creative/3V9A4178.jpg')"><span class="card__tag">Dying</span></a>
+          <div class="card__body"><span class="card__meta">Ishema</span><h3>Ishema Dying</h3><a href="pages/Subpages/Inyota.html?design=146" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/shop.html?design=1" aria-label="View Rugwiro Shirt" data-lazy-background="url('Images/Collection/Inshuti%20Shirt/African%20prince%20%40joby___joshua%20posing%20clean%20and%20classy%20in%20our%20new%20rugwiro%20shirt%20%2Cwith%20signature%20i.jpg')">
-            <span class="card__tag card__tag--dark">Shirt</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Menswear</span>
-            <h3>Rugwiro Shirt</h3>
-            <a href="pages/shop.html?design=1" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Inyota.html?design=171" aria-label="View Ishema Shirt Dress" data-lazy-background="url('Images/Optimized/Collection/display/Inyota/ISHEMA/Umuheto_Creative/3V9A4369.jpg')"><span class="card__tag">Shirt dress</span></a>
+          <div class="card__body"><span class="card__meta">Ishema</span><h3>Ishema Shirt Dress</h3><a href="pages/Subpages/Inyota.html?design=171" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=166" aria-label="View Ishema Design" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/3V9A4320.jpg')">
-            <span class="card__tag">Heritage</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Women</span>
-            <h3>Ishema Design</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=166" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Inyota.html?design=176" aria-label="View Ishema Draped" data-lazy-background="url('Images/Optimized/Collection/display/Inyota/ISHEMA/Umuheto_Creative/DSC09530.jpg')"><span class="card__tag">Draped</span></a>
+          <div class="card__body"><span class="card__meta">Ishema</span><h3>Ishema Draped</h3><a href="pages/Subpages/Inyota.html?design=176" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Ceremonial.html?design=2" aria-label="View ISOÔKO ceremonial look two" data-lazy-background="url('Images/Collection/Celemonial/IMG_0965.JPG.jpeg')">
-            <span class="card__tag card__tag--dark">Ceremony</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">ISOÔKO</span>
-            <h3>Ceremonial Look 02</h3>
-            <a href="pages/Subpages/Collection-Ceremonial.html?design=2" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Inyota.html?design=24" aria-label="View Inyota Look 2" data-lazy-background="url('Images/Optimized/Collection/display/Inyota/3V9A9201.jpg.jpeg')"><span class="card__tag card__tag--dark">Inyota</span></a>
+          <div class="card__body"><span class="card__meta">Inyota</span><h3>Inyota Look 2</h3><a href="pages/Subpages/Inyota.html?design=24" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/shop.html?design=3" aria-label="View Nshuti Shirt" data-lazy-background="url('Images/Collection/Inshuti%20Shirt/Our%20culture%20the%20origin%20of%20New%20creative%20ideas%2C%20stay%20classy%20in%20our%20new%20nshuti%20shirt%20%2C%20available%20%20i.jpg')">
-            <span class="card__tag">Shirt</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Menswear</span>
-            <h3>Nshuti Shirt</h3>
-            <a href="pages/shop.html?design=3" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Inyota.html?design=31" aria-label="View Ishema Drape Kimono" data-lazy-background="url('Images/Optimized/Collection/display/Inyota/3V9A9348.jpg.jpeg')"><span class="card__tag">Kimono</span></a>
+          <div class="card__body"><span class="card__meta">Ishema</span><h3>Ishema Drape Kimono</h3><a href="pages/Subpages/Inyota.html?design=31" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=167" aria-label="View Ishema Shirt Dress" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/3V9A4345.jpg')">
-            <span class="card__tag card__tag--dark">Shirt dress</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Women</span>
-            <h3>Ishema Shirt Dress</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=167" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/Ngabo-Yisunzu.html?design=5" aria-label="View Ngabo Yisunzu Jogging Set" data-lazy-background="url('Images/Collection/Ngabo%20yisunzu/Seer_64.JPG.jpeg')"><span class="card__tag card__tag--dark">Jogging set</span></a>
+          <div class="card__body"><span class="card__meta">Ngabo Yisunzu</span><h3>NGABO YISUNZU Jogging Set</h3><a href="pages/Subpages/Ngabo-Yisunzu.html?design=5" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/shop.html?design=5" aria-label="View Hanga Shirt" data-lazy-background="url('Images/Collection/Inshuti%20Shirt/%F0%9F%8F%B9%F0%9F%87%B7%F0%9F%87%BCOur%20culture%20the%20origin%20of%20New%20creative%20ideas%20%2C%20be%20unique%20and%20%20stay%20classy%20in%20our%20new%20hanga.jpg')">
-            <span class="card__tag">Shirt</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Menswear</span>
-            <h3>Hanga Shirt</h3>
-            <a href="pages/shop.html?design=5" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Ceremonial.html?design=3" aria-label="View ISOÔKO ceremonial look three" data-lazy-background="url('Images/Collection/Celemonial/IMG_0966.JPG.jpeg')">
-            <span class="card__tag">Ceremony</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">ISOÔKO</span>
-            <h3>Ceremonial Look 03</h3>
-            <a href="pages/Subpages/Collection-Ceremonial.html?design=3" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=174" aria-label="View Ishema Shirt Dress" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/3V9A4376.jpg')">
-            <span class="card__tag card__tag--dark">Shirt dress</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Occasion</span>
-            <h3>Ishema Shirt Dress</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=174" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/shop.html?design=4" aria-label="View Ubumwe Jacket" data-lazy-background="url('Images/Collection/Inshuti%20Shirt/Our%20latest%20ubumwe%20jacket%20its%20now%20available%20for%20order%2CDM%20us%20and%20secure%20yours%20to%20day%20%2Cbe%20unique%20a.jpg')">
-            <span class="card__tag">Jacket</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Menswear</span>
-            <h3>Ubumwe Jacket</h3>
-            <a href="pages/shop.html?design=4" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=154" aria-label="View Ishema Design" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/3V9A4255.jpg')">
-            <span class="card__tag">Occasion</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Women</span>
-            <h3>Ishema Design</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=154" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=159" aria-label="View Ishema Design" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/3V9A4282.jpg')">
-            <span class="card__tag">Layered</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Women</span>
-            <h3>Ishema Design</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=159" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=113" aria-label="View Ishema Umwashi Look" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/3V9A4104.jpg')">
-            <span class="card__tag card__tag--dark">Umwashi</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Ishema</span>
-            <h3>Ishema Umwashi Look</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=113" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html?design=193" aria-label="View Ishema Draped in pink" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/DSC09671.jpg')">
-            <span class="card__tag">Draped</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Ishema</span>
-            <h3>Ishema Draped</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html?design=193" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Shirt-Dress.html" aria-label="Explore the Inyota collection" data-lazy-background="url('Images/Collection/Inyota/3V9A6633.jpg.jpeg')">
-            <span class="card__tag card__tag--dark">Collection</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Inyota</span>
-            <h3>Inyota Collection</h3>
-            <a href="pages/Subpages/Collection-Shirt-Dress.html" class="u-line card__cta">Explore collection <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Layered-Look.html?design=4" aria-label="View Ngabo T-shirt" data-lazy-background="url('Images/Collection/Ngabo%20yisunzu/Seer_72.JPG.jpeg')">
-            <span class="card__tag card__tag--dark">T-shirt</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Ngabo Y'isunzu</span>
-            <h3>Ngabo T-shirt</h3>
-            <a href="pages/Subpages/Collection-Layered-Look.html?design=4" class="u-line card__cta">View outfit <span class="arrow">&rarr;</span></a>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <a class="card__media style-image-card" href="pages/Subpages/Collection-Layered-Look.html" aria-label="Explore the Ngabo Y'isunzu collection" data-lazy-background="url('Images/Collection/Ngabo%20yisunzu/Seer.JPG.jpeg')">
-            <span class="card__tag">Collection</span>
-          </a>
-          <div class="card__body">
-            <span class="card__meta">Ngabo Y'isunzu</span>
-            <h3>Ngabo Y'isunzu</h3>
-            <a href="pages/Subpages/Collection-Layered-Look.html" class="u-line card__cta">Explore collection <span class="arrow">&rarr;</span></a>
-          </div>
+          <a class="card__media style-image-card" href="pages/Subpages/ISOOKO.html?design=3" aria-label="View Ceremonial Icons" data-lazy-background="url('Images/Optimized/Collection/display/Celemonial/IMG_0966.JPG.jpeg')"><span class="card__tag">Ceremony</span></a>
+          <div class="card__body"><span class="card__meta">ISOÔKO</span><h3>Ceremonial Icons</h3><a href="pages/Subpages/ISOOKO.html?design=3" class="u-line card__cta">View this look <span class="arrow">&rarr;</span></a></div>
         </article>
       </div>
     </div>
@@ -312,8 +182,8 @@
           <a href="pages/about.html" class="btn btn--gold">Meet the studio <span class="arrow">&rarr;</span></a>
         </div>
       </div>
-      <div class="feature__media media-frame" data-reveal="zoom" style="aspect-ratio:4/5;  background-size: cover; background-position: center" data-lazy-background="url('Images/Collection/Inyota/ISHEMA/Umuheto_Creative/DSC09671.jpg')">
-        <div class="media-frame__cap"><span>Olivier Harerimana</span><i>Founder &amp; Creative Director</i></div>
+      <div class="feature__media media-frame" data-reveal="zoom" style="aspect-ratio:4/5;  background-size: cover; background-position: center" data-lazy-background="url('Images/Olivier.jpg')">
+        <div class="media-frame__cap"><span>Olivier Harerimana</span><i>Founder &amp; CEO</i></div>
       </div>
     </div>
   </section>
@@ -375,14 +245,14 @@
       <div>
         <div class="footer-wordmark"><img src="Images/Logos/Logo.png" alt="UMUHETO Creative logo" /></div>
         <p>Our culture, the origin of new creative ideas. Custom-made clothing for women and men, rooted in Rwandan &amp; African heritage.</p>
-        <p class="footer-note">Founder &amp; Creative Director &mdash; Olivier Harerimana</p>
+        <p class="footer-note">Founder &amp; CEO &mdash; Olivier Harerimana</p>
       </div>
       <div>
         <h4>Explore</h4>
         <ul>
           <li><a href="pages/collections.html">Collections</a></li>
           
-          <li><a href="pages/gallery.html">Gallery</a></li>
+          <li><a href="pages/gallery.html">Umuheto Icons</a></li>
           <li><a href="pages/shop.html">Shop</a></li>
         </ul>
       </div>

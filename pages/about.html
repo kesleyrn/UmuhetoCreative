@@ -30,12 +30,17 @@
     <nav class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li class="nav-item--dropdown">
+          <a href="shop.html" class="nav-link nav-dropdown-toggle">Shop</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown__group"><span class="nav-dropdown__title">Clothing</span><a href="shop.html?category=jacket">Jacket</a><a href="shop.html?category=shirt">Shirt</a><a href="shop.html?category=t-shirt">T-shirt</a><a href="shop.html?category=hat">Hat</a></div>
+            <div class="nav-dropdown__group"><span class="nav-dropdown__title">Accessories</span><a href="shop.html?category=shoes">Shoes</a><a href="shop.html?category=inkoni">Inkoni</a></div>
+          </div>
+        </li>
         <li><a href="about.html" class="nav-link is-current">About us</a></li>
-        <li><a href="collections.html" class="nav-link">Collections</a></li>
-        
-        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
-        <li><a href="shop.html" class="nav-link">Shop</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="collections.html" class="nav-link">collection</a></li>
+        <li><a href="gallery.html" class="nav-link">Umuheto Icons</a></li>
+        <li><a href="contact.html" class="nav-link">contact us</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -47,12 +52,11 @@
 
 <div class="mobile-menu">
   <a class="mobile-menu__link" href="../index.html">Home <em>&mdash; 01</em></a>
-  <a class="mobile-menu__link" href="about.html">About us <em>&mdash; 02</em></a>
-  <a class="mobile-menu__link" href="collections.html">Collections <em>&mdash; 03</em></a>
-  
-  <a class="mobile-menu__link" href="gallery.html">Gallery <em>&mdash; 05</em></a>
-  <a class="mobile-menu__link" href="shop.html">Shop <em>&mdash; 06</em></a>
-  <a class="mobile-menu__link" href="contact.html">Contact <em>&mdash; 07</em></a>
+  <details class="mobile-shop"><summary class="mobile-menu__link">Shop <em>&mdash; 02</em></summary><div class="mobile-shop__groups"><div><span>Clothing</span><a href="shop.html?category=jacket">Jacket</a><a href="shop.html?category=shirt">Shirt</a><a href="shop.html?category=t-shirt">T-shirt</a><a href="shop.html?category=hat">Hat</a></div><div><span>Accessories</span><a href="shop.html?category=shoes">Shoes</a><a href="shop.html?category=inkoni">Inkoni</a></div></div></details>
+  <a class="mobile-menu__link is-current" href="about.html">About us <em>&mdash; 03</em></a>
+  <a class="mobile-menu__link" href="collections.html">collection <em>&mdash; 04</em></a>
+  <a class="mobile-menu__link" href="gallery.html">Umuheto Icons <em>&mdash; 05</em></a>
+  <a class="mobile-menu__link" href="contact.html">contact us <em>&mdash; 06</em></a>
   <p class="mobile-menu__note">Zaria Court House, Remera &mdash; <a href="tel:+250799658607">+250 799 658 607</a></p>
 </div>
 
@@ -109,16 +113,16 @@
   <section class="sec about-founder" aria-labelledby="nyirumuheto-title">
     <div class="wrap">
       <div class="feature about-founder__layout">
-        <div class="feature__media media-frame about-founder__media" role="img" aria-label="Olivier Harerimana, Founder and Creative Director of UMUHETO Creative" data-reveal="zoom" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A3964.jpg')">
+        <div class="feature__media media-frame about-founder__media" role="img" aria-label="Olivier Harerimana, Founder and CEO of UMUHETO Creative" data-reveal="zoom" data-lazy-background="url('../Images/Olivier.jpg')">
           <div class="media-frame__cap about-founder__cap">
             <span>Olivier Harerimana</span>
-            <i>Founder &amp; Creative Director of UMUHETO Creative</i>
+            <i>Founder &amp; CEO of UMUHETO Creative</i>
           </div>
         </div>
         <div class="feature__text about-founder__text" data-reveal-group>
           <p class="eyebrow" data-reveal>Story of Harerimana</p>
           <h2 id="harerimana-title" data-reveal>Olivier Harerimana</h2>
-          <p class="about-founder__role" data-reveal>Founder &amp; Creative Director of UMUHETO Creative</p>
+          <p class="about-founder__role" data-reveal>Founder &amp; CEO of UMUHETO Creative</p>
           <article class="founder-biography" aria-label="Olivier Harerimana's story" data-reveal>
             <p>When I was young, I was always drawn to drawing. But it was my father’s shoe shop that truly sparked my creativity. I would look at the shirts, suits, and hats around me and imagine how I could make them my own. By the age of 12, I was already shaping my own looks. Music and performance soon became part of that journey, and in 2015 I won the Kinyaga Awards for a second time. Bringing Rwandan tradition into my performances taught me that fashion could do more than make a statement—it could express who I was and give me confidence.</p>
             <p>From 2016 to 2019, I learned garment-making from the cutting room up at C&amp;H in Masoro and later Supreme. In 2019, I set out as an independent designer, determined to keep creating despite limited resources. Being named among the Top 10 at ART Rwanda Ubuhanzi in 2023 renewed my confidence and opened new doors. I’ve since created looks for Bruce Melody, Alyn Sano, Man Martin, and Masamba Intore.</p>
@@ -200,7 +204,7 @@
       <h2 data-reveal>See the pieces that carry this thinking.</h2>
       <div class="cta-actions" data-reveal>
         <a href="collections.html" class="btn btn--solid">Explore the collections <span class="arrow">&rarr;</span></a>
-        <a href="gallery.html" class="btn btn--ghost">View the gallery</a>
+        <a href="gallery.html" class="btn btn--ghost">View Umuheto Icons</a>
       </div>
     </div>
   </section>
@@ -212,14 +216,14 @@
       <div>
         <div class="footer-wordmark"><img src="../Images/Logos/Logo.png" alt="UMUHETO Creative logo" /></div>
         <p>Our culture, the origin of new creative ideas. Custom-made clothing for women and men, rooted in Rwandan &amp; African heritage.</p>
-        <p class="footer-note">Founder &amp; Creative Director &mdash; Olivier Harerimana</p>
+        <p class="footer-note">Founder &amp; CEO &mdash; Olivier Harerimana</p>
       </div>
       <div>
         <h4>Explore</h4>
         <ul>
           <li><a href="collections.html">Collections</a></li>
           
-          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="gallery.html">Umuheto Icons</a></li>
           <li><a href="shop.html">Shop</a></li>
 
         </ul>
