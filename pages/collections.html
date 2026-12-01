@@ -34,7 +34,7 @@
           <a href="shop.html" class="nav-link nav-dropdown-toggle">Shop</a>
           <div class="nav-dropdown">
             <div class="nav-dropdown__group"><span class="nav-dropdown__title">Clothing</span><a href="shop.html?category=jacket">Jacket</a><a href="shop.html?category=shirt">Shirt</a><a href="shop.html?category=t-shirt">T-shirt</a><a href="shop.html?category=hat">Hat</a></div>
-            <div class="nav-dropdown__group"><span class="nav-dropdown__title">Accessories</span><a href="shop.html?category=shoes">Shoes</a><a href="shop.html?category=inkoni">Inkoni</a></div>
+            <div class="nav-dropdown__group"><span class="nav-dropdown__title">Accessories</span><a aria-disabled="true">Shoes</a><a aria-disabled="true">Stick</a></div>
           </div>
         </li>
         <li><a href="about.html" class="nav-link">About us</a></li>
@@ -52,7 +52,7 @@
 
 <div class="mobile-menu">
   <a class="mobile-menu__link" href="../index.html">Home <em>&mdash; 01</em></a>
-  <details class="mobile-shop"><summary class="mobile-menu__link">Shop <em>&mdash; 02</em></summary><div class="mobile-shop__groups"><div><span>Clothing</span><a href="shop.html?category=jacket">Jacket</a><a href="shop.html?category=shirt">Shirt</a><a href="shop.html?category=t-shirt">T-shirt</a><a href="shop.html?category=hat">Hat</a></div><div><span>Accessories</span><a href="shop.html?category=shoes">Shoes</a><a href="shop.html?category=inkoni">Inkoni</a></div></div></details>
+  <details class="mobile-shop"><summary class="mobile-menu__link">Shop <em>&mdash; 02</em></summary><div class="mobile-shop__groups"><div><span>Clothing</span><a href="shop.html?category=jacket">Jacket</a><a href="shop.html?category=shirt">Shirt</a><a href="shop.html?category=t-shirt">T-shirt</a><a href="shop.html?category=hat">Hat</a></div><div><span>Accessories</span><a aria-disabled="true">Shoes</a><a aria-disabled="true">Stick</a></div></div></details>
   <a class="mobile-menu__link" href="about.html">About us <em>&mdash; 03</em></a>
   <a class="mobile-menu__link is-current" href="collections.html">collection <em>&mdash; 04</em></a>
   <a class="mobile-menu__link" href="gallery.html">Umuheto Icons <em>&mdash; 05</em></a>
@@ -91,51 +91,48 @@
       <div class="grid grid--3" data-reveal-group>
         <article class="card" data-reveal>
           <a class="card__media style-image-card" href="Subpages/Inyota.html" aria-label="Explore the Inyota collection" data-lazy-background="url('../Images/Collection/Inyota/3V9A6633.jpg.jpeg')"><span class="card__tag">Collection</span></a>
-          <div class="card__body"><span class="card__meta">Inyota</span><h3>Inyota</h3><p>Browse the complete collection, then select an individual pictured design.</p><a href="Subpages/Inyota.html" class="btn btn--ghost card__cta">Explore Inyota <span class="arrow">&rarr;</span></a></div>
+          <div class="card__body"><span class="card__meta">Inyota</span><h3>Inyota</h3><p>Browse the complete collection, then select an individual pictured design.</p><p class="product-price">180,000 Frw</p><a href="Subpages/Inyota.html" class="btn btn--ghost card__cta">Explore Inyota <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
           <a class="card__media style-image-card" href="Subpages/Ngabo-Yisunzu.html" aria-label="Explore the Ngabo Y'isunzu collection" data-lazy-background="url('../Images/Collection/Ngabo%20yisunzu/Seer.JPG.jpeg')"><span class="card__tag card__tag--dark">Collection</span></a>
-          <div class="card__body"><span class="card__meta">Ngabo Y'isunzu</span><h3>Ngabo Y'isunzu</h3><p>Explore each look separately, with suggestions kept within this collection.</p><a href="Subpages/Ngabo-Yisunzu.html" class="btn btn--ghost card__cta">Explore Ngabo Y'isunzu <span class="arrow">&rarr;</span></a></div>
+          <div class="card__body"><span class="card__meta">Ngabo Y'isunzu</span><h3>Ngabo Y'isunzu</h3><p>Explore each look separately, with suggestions kept within this collection.</p><p class="product-price">180,000 Frw</p><a href="Subpages/Ngabo-Yisunzu.html" class="btn btn--ghost card__cta">Explore Ngabo Y'isunzu <span class="arrow">&rarr;</span></a></div>
         </article>
         <article class="card" data-reveal>
           <a class="card__media style-image-card" href="Subpages/ISOOKO.html" aria-label="Explore the ISOÔKO collection" data-lazy-background="url('../Images/Collection/Celemonial/IMG_0964.JPG.jpeg')"><span class="card__tag">Collection</span></a>
-          <div class="card__body"><span class="card__meta">Ceremonial wear</span><h3>ISOÔKO</h3><p>See each ceremonial design on its own and request the exact look you choose.</p><a href="Subpages/ISOOKO.html" class="btn btn--ghost card__cta">Explore ISOÔKO <span class="arrow">&rarr;</span></a></div>
+          <div class="card__body"><span class="card__meta">Ceremonial wear</span><h3>ISOÔKO</h3><p>See each ceremonial design on its own and request the exact look you choose.</p><p class="product-price">500,000 Frw</p><a href="Subpages/ISOOKO.html" class="btn btn--ghost card__cta">Explore ISOÔKO <span class="arrow">&rarr;</span></a></div>
         </article>
       </div>
 
       <div class="grid grid--3 grid-filter" id="collection-grid" data-reveal-group hidden>
         <article class="card" data-cat="signature" data-reveal>
-          <a class="card__media style-image-card" href="Subpages/Inyota.html" aria-label="Explore the Ishema Layered Print" style="background-position: center 35%" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A3793.jpg')">
-            <span class="card__tag">Signature</span>
-          </a>
+          <a class="card__media style-image-card" href="Subpages/Inyota.html" aria-label="Explore Ishema" style="background-position: center 35%" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A3793.jpg')"></a>
           <div class="card__body">
-            <span class="card__meta">Layered print</span>
-            <h3>Ishema Layered Print</h3>
+            <span class="card__meta">Ishema</span>
+            <h3>Ishema</h3>
             <p>A layered Ishema print look, reworked with contemporary Rwandan style.</p>
+            <p class="product-price">180,000 Frw</p>
             <a href="Subpages/Inyota.html" class="btn btn--ghost card__cta">Explore this look <span class="arrow">&rarr;</span></a>
           </div>
         </article>
 
         <article class="card" data-cat="signature" data-reveal style="--d:110ms">
-          <a class="card__media style-image-card" href="Subpages/Ngabo-Yisunzu.html" aria-label="Explore the Ishema Print Layered Look" style="background-position: center" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A3975.jpg')">
-            <span class="card__tag card__tag--dark">Signature</span>
-          </a>
+          <a class="card__media style-image-card" href="Subpages/Ngabo-Yisunzu.html" aria-label="Explore Ishema" style="background-position: center" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A3975.jpg')"></a>
           <div class="card__body">
-            <span class="card__meta">Umwashi inspired</span>
-            <h3>Ishema Print Layered Look</h3>
+            <span class="card__meta">Ishema</span>
+            <h3>Ishema</h3>
             <p>A full silhouette carrying Umwashi headwear detail through into the tailoring &mdash; made for occasions with presence.</p>
+            <p class="product-price">180,000 Frw</p>
             <a href="Subpages/Ngabo-Yisunzu.html" class="btn btn--ghost card__cta">Explore this look <span class="arrow">&rarr;</span></a>
           </div>
         </article>
 
         <article class="card" data-cat="collaboration" data-reveal style="--d:220ms">
-          <a class="card__media style-image-card" href="Subpages/Ngabo-Yisunzu.html" aria-label="Explore the Urumuri Look" style="background-position: center 40%" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A3938.jpg')">
-            <span class="card__tag">Collab</span>
-          </a>
+          <a class="card__media style-image-card" href="Subpages/Ngabo-Yisunzu.html" aria-label="Explore Ishema" style="background-position: center 40%" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A3938.jpg')"></a>
           <div class="card__body">
-            <span class="card__meta">Ishema signature</span>
-            <h3>Urumuri Look</h3>
+            <span class="card__meta">Ishema</span>
+            <h3>Ishema</h3>
             <p>A standout Ishema look, shaped by expressive draping and contemporary Rwandan style.</p>
+            <p class="product-price">180,000 Frw</p>
             <a href="Subpages/Ngabo-Yisunzu.html" class="btn btn--ghost card__cta">Explore this look <span class="arrow">&rarr;</span></a>
           </div>
         </article>
@@ -148,6 +145,7 @@
             <span class="card__meta">Ceremonial</span>
             <h3>Traditional wedding wear</h3>
             <p>Ceremonial looks for the Rwandan wedding day, built around family and cultural detail from first fitting to final piece.</p>
+            <p class="product-price">500,000 Frw</p>
             <a href="Subpages/ISOOKO.html" class="btn btn--ghost card__cta">Explore this collection <span class="arrow">&rarr;</span></a>
           </div>
         </article>
@@ -160,6 +158,7 @@
             <span class="card__meta">Ceremonial</span>
             <h3>Introduction &amp; dowry looks</h3>
             <p>Coordinated looks for introduction ceremonies, designed for the whole wedding party.</p>
+            <p class="product-price">500,000 Frw</p>
             <a href="Subpages/ISOOKO.html" class="btn btn--ghost card__cta">Explore this collection <span class="arrow">&rarr;</span></a>
           </div>
         </article>
@@ -177,13 +176,12 @@
         </article>
 
         <article class="card" data-cat="signature" data-reveal>
-          <a class="card__media style-image-card" href="Subpages/Ishema-Statement-Drape.html" aria-label="Explore the Ishema Draped Silhouette" style="background-position: center 25%" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A4360.jpg')">
-            <span class="card__tag">Signature</span>
-          </a>
+          <a class="card__media style-image-card" href="Subpages/Ishema-Statement-Drape.html" aria-label="Explore Ishema" style="background-position: center 25%" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A4360.jpg')"></a>
           <div class="card__body">
-            <span class="card__meta">Sculpted drape</span>
-            <h3>Ishema Draped Silhouette</h3>
+            <span class="card__meta">Ishema</span>
+            <h3>Ishema</h3>
             <p>A flowing, sculptural shape from the Ishema collection, made to order for your fit and occasion.</p>
+            <p class="product-price">180,000 Frw</p>
             <a href="Subpages/Ishema-Statement-Drape.html" class="btn btn--ghost card__cta">Explore this look <span class="arrow">&rarr;</span></a>
           </div>
         </article>
@@ -201,13 +199,12 @@
         </article>
 
         <article class="card" data-cat="signature" data-reveal>
-          <a class="card__media style-image-card" href="Subpages/Ishema-Statement-Drape.html" aria-label="Explore the Layered Occasion Look" style="background-position: center 25%" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A4320.jpg')">
-            <span class="card__tag card__tag--dark">Made to order</span>
-          </a>
+          <a class="card__media style-image-card" href="Subpages/Ishema-Statement-Drape.html" aria-label="Explore Ishema" style="background-position: center 25%" data-lazy-background="url('../Images/ISHEMA%20ALL%20PHOTOS/Umuheto_Creative/3V9A4320.jpg')"></a>
           <div class="card__body">
-            <span class="card__meta">Contemporary heritage</span>
-            <h3>Layered Occasion Look</h3>
+            <span class="card__meta">Ishema</span>
+            <h3>Ishema</h3>
             <p>Layered draping with a modern take on Rwandan heritage, tailored for celebrations and special events.</p>
+            <p class="product-price">180,000 Frw</p>
             <a href="Subpages/Ishema-Statement-Drape.html" class="btn btn--ghost card__cta">Explore this look <span class="arrow">&rarr;</span></a>
           </div>
         </article>

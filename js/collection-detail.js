@@ -27,12 +27,14 @@
       title: "Ngabo Y'isunzu",
       description: "Explore the Ngabo Y'isunzu collection. Each photo stays with its own design reference.",
       directory: "../../Images/Collection/Ngabo%20yisunzu/",
+      price: "180,000 Frw",
       files: ngaboFiles
     },
     isooko: {
       title: "ISOÔKO",
       description: "Explore the ISOÔKO ceremonial collection and choose the pictured look that speaks to you.",
       directory: "../../Images/Collection/Celemonial/",
+      price: "500,000 Frw",
       files: ["IMG_0964.JPG.jpeg", "IMG_0965.JPG.jpeg", "IMG_0966.JPG.jpeg"]
     },
     inshuti: {
@@ -40,25 +42,25 @@
       description: "Choose a shirt or jacket, see its other views, then contact the studio about ordering.",
       directory: "../Images/Collection/Inshuti%20Shirt/",
       products: [
-        { name: "Rugwiro Shirt", type: "Signature shirt", images: [
+        { name: "Rugwiro Shirt", type: "Signature shirt", price: "100,000 Frw", images: [
           "African prince @joby___joshua posing clean and classy in our new rugwiro shirt ,with signature i.jpg",
           "African prince @joby___joshua posing clean and classy in our new rugwiro shirt ,with signature i (1).jpg",
           "African prince @joby___joshua posing clean and classy in our new rugwiro shirt ,with signature i (2).jpg"
         ] },
-        { name: "Ingabo Jacket", type: "Embroidered jacket", images: [
+        { name: "Ingabo Jacket", type: "Embroidered jacket", price: "100,000 Frw", images: [
           "Ingabo jacket is available in the store get yours 🏹🎯🛍️#madeinrwanda🇷🇼 #jacket #.jpg",
           "Ingabo jacket is available in the store get yours 🏹🎯🛍️#madeinrwanda🇷🇼 #jacket # (1).jpg",
           "Ingabo jacket is available in the store get yours 🏹🎯🛍️#madeinrwanda🇷🇼 #jacket # (2).jpg"
         ] },
-        { name: "Nshuti Shirt", type: "Heritage shirt", images: [
+        { name: "Nshuti Shirt", type: "Heritage shirt", price: "100,000 Frw", images: [
           "Our culture the origin of New creative ideas, stay classy in our new nshuti shirt , available  i.jpg",
           "Our culture the origin of New creative ideas, stay classy in our new nshuti shirt , available  i (1).jpg"
         ] },
-        { name: "Ubumwe Jacket", type: "Statement jacket", images: [
+        { name: "Ubumwe Jacket", type: "Statement jacket", price: "100,000 Frw", images: [
           "Our latest ubumwe jacket its now available for order,DM us and secure yours to day ,be unique a.jpg",
           "Our latest ubumwe jacket its now available for order,DM us and secure yours to day ,be unique a (1).jpg"
         ] },
-        { name: "Hanga Shirt", type: "Signature shirt", images: [
+        { name: "Hanga Shirt", type: "Signature shirt", price: "100,000 Frw", images: [
           "🏹🇷🇼Our culture the origin of New creative ideas , be unique and  stay classy in our new hanga.jpg",
           "🏹🇷🇼Our culture the origin of New creative ideas , be unique and  stay classy in our new hanga (1).jpg"
         ] }
@@ -80,26 +82,26 @@
     "Seer_59.JPG.jpeg": "Ngabo Tracksuit — White",
     "Seer_72.JPG.jpeg": "Ngabo T-shirt",
     "Seer_64.JPG.jpeg": "NGABO YISUNZU Jogging Set",
-    "3V9A3804.jpg": "Ishema Printed",
-    "3V9A3888.jpg": "Ishema Printed — Sleeve & Sleeveless",
-    "3V9A4053.jpg": "Ishema with Umwashi",
-    "3V9A4178.jpg": "Ishema Dying",
-    "3V9A4369.jpg": "Ishema Shirt Dress",
-    "DSC09530.jpg": "Ishema Draped",
+    "3V9A3804.jpg": "Ishema",
+    "3V9A3888.jpg": "Ishema",
+    "3V9A4053.jpg": "Ishema",
+    "3V9A4178.jpg": "Ishema",
+    "3V9A4369.jpg": "Ishema",
+    "DSC09530.jpg": "Ishema",
     "3V9A9201.jpg.jpeg": "Inyota Look 2",
-    "3V9A9348.jpg.jpeg": "Ishema Drape Kimono",
-    "3V9A3793.jpg": "Ishema Layered Print",
-    "3V9A3975.jpg": "Ishema Print Layered Look",
-    "3V9A4345.jpg": "Ishema Shirt Dress",
-    "3V9A4376.jpg": "Ishema Shirt Dress",
-    "3V9A4104.jpg": "Ishema Umwashi Look",
-    "DSC09671.jpg": "Ishema Draped",
-    "3V9A4320.jpg": "Ishema Design",
-    "3V9A4255.jpg": "Ishema Design",
-    "3V9A4282.jpg": "Ishema Design",
+    "3V9A9348.jpg.jpeg": "Nyota kimono",
+    "3V9A3793.jpg": "Ishema",
+    "3V9A3975.jpg": "Ishema",
+    "3V9A4345.jpg": "Ishema",
+    "3V9A4376.jpg": "Ishema",
+    "3V9A4104.jpg": "Ishema",
+    "DSC09671.jpg": "Ishema",
+    "3V9A4320.jpg": "Ishema",
+    "3V9A4255.jpg": "Ishema",
+    "3V9A4282.jpg": "Ishema",
     "IMG_0964.JPG.jpeg": "Ceremonial Look 01",
     "IMG_0965.JPG.jpeg": "Ceremonial Look 02",
-    "IMG_0966.JPG.jpeg": "Ceremonial Look 03"
+    "IMG_0966.JPG.jpeg": "Ceremonial Icons"
   };
 
   var colors = [
@@ -114,15 +116,31 @@
     return collection.directory + file.split("/").map(encodeURIComponent).join("/");
   }
 
+  function isIshemaLook(collection, file) {
+    var fileName = file.split("/").pop();
+    return collection === collections.inyota &&
+      (file.indexOf("ISHEMA/") === 0 || !featuredLookNames[fileName]);
+  }
+
+  function priceForLook(collection, file) {
+    if (collection === collections.ngabo && file === "Seer_72.JPG.jpeg") return "100,000 Frw";
+    if (collection.price) return collection.price;
+    if (collection === collections.inyota && (file === "3V9A9201.jpg.jpeg" || file === "3V9A9348.jpg.jpeg" || isIshemaLook(collection, file))) return "180,000 Frw";
+    return "";
+  }
+
   function makeCard(collection, file, index) {
     var fileName = file.split("/").pop();
-    var title = featuredLookNames[fileName] || "Look " + (index + 1);
+    var title = isIshemaLook(collection, file)
+      ? "Ishema"
+      : featuredLookNames[fileName] || "Look " + (index + 1);
     var url = imageUrl(collection, file);
+    var price = priceForLook(collection, file);
     return '<article class="catalog-card">' +
       '<a class="catalog-card__image" href="?design=' + (index + 1) + '" aria-label="View ' + collection.title + " " + title + '">' +
         '<img src="' + url + '" alt="' + collection.title + ", " + title + '" loading="lazy" decoding="async">' +
       "</a>" +
-      '<div class="catalog-card__body"><h3>' + title + '</h3><a class="u-line" href="?design=' + (index + 1) + '">View this look <span class="arrow">&rarr;</span></a></div>' +
+    '<div class="catalog-card__body"><h3>' + title + '</h3>' + (price ? '<p class="product-price">' + price + '</p>' : '') + '<a class="u-line" href="?design=' + (index + 1) + '">View this look <span class="arrow">&rarr;</span></a></div>' +
     "</article>";
   }
 
@@ -135,7 +153,7 @@
           '<a class="catalog-card__image" href="' + link + '" aria-label="Explore ' + product.name + '">' +
             '<img src="' + url + '" alt="' + product.name + ' worn by a UMUHETO Creative client" loading="' + (index === 0 ? "eager" : "lazy") + '" fetchpriority="' + (index === 0 ? "high" : "auto") + '" decoding="async">' +
           "</a>" +
-          '<div class="catalog-card__body"><p class="card__meta">' + product.type + '</p><h3>' + product.name + '</h3><a class="u-line" href="' + link + '">Explore outfit <span class="arrow">&rarr;</span></a></div>' +
+          '<div class="catalog-card__body"><p class="card__meta">' + product.type + '</p><h3>' + product.name + '</h3><p class="product-price">' + product.price + '</p><a class="u-line" href="' + link + '">Explore outfit <span class="arrow">&rarr;</span></a></div>' +
         "</article>";
       }).join("");
       root.innerHTML = '<div class="catalog-grid">' + productCards + "</div>";
@@ -159,14 +177,14 @@
     }).join("");
     var related = collection.products.map(function (other, index) {
       if (index === productIndex) return "";
-      return '<article class="catalog-card"><a class="catalog-card__image" href="?design=' + (index + 1) + '" aria-label="Explore ' + other.name + '"><img src="' + imageUrl(collection, other.images[0]) + '" alt="' + other.name + '" loading="lazy" decoding="async"></a><div class="catalog-card__body"><p class="card__meta">' + other.type + '</p><h3>' + other.name + '</h3><a class="u-line" href="?design=' + (index + 1) + '">Explore outfit <span class="arrow">&rarr;</span></a></div></article>';
+      return '<article class="catalog-card"><a class="catalog-card__image" href="?design=' + (index + 1) + '" aria-label="Explore ' + other.name + '"><img src="' + imageUrl(collection, other.images[0]) + '" alt="' + other.name + '" loading="lazy" decoding="async"></a><div class="catalog-card__body"><p class="card__meta">' + other.type + '</p><h3>' + other.name + '</h3><p class="product-price">' + other.price + '</p><a class="u-line" href="?design=' + (index + 1) + '">Explore outfit <span class="arrow">&rarr;</span></a></div></article>';
     }).filter(Boolean).slice(0, 3).join("");
 
     root.innerHTML = '<div class="wrap">' +
       '<p class="collection-detail__crumb"><a href="shop.html">Shop</a> / ' + product.name + '</p>' +
       '<div class="design-detail">' +
         '<div class="design-detail__visual"><img class="design-detail__image" src="' + imageUrl(collection, product.images[0]) + '" alt="' + product.name + ' worn by a UMUHETO Creative client" loading="eager" fetchpriority="high" decoding="async"><div class="product-views" role="group" aria-label="More views of ' + product.name + '">' + views + '</div></div>' +
-        '<div class="design-detail__content"><p class="eyebrow">' + product.type + '</p><h1>' + product.name + '</h1><p class="lede">This request refers to the exact outfit shown. The studio can confirm sizing, fabric availability, and order timing.</p>' +
+        '<div class="design-detail__content"><p class="eyebrow">' + product.type + '</p><h1>' + product.name + '</h1><p class="product-price">' + product.price + '</p><p class="lede">This request refers to the exact outfit shown. The studio can confirm sizing, fabric availability, and order timing.</p>' +
           '<button class="btn btn--solid design-detail__choose" type="button">Choose this outfit</button>' +
           '<fieldset class="design-detail__colors" hidden><legend>Choose a colour</legend><p class="collection-detail__note">The studio will confirm fabric availability for your chosen colour.</p><div class="color-options">' +
             colors.map(function (color) {
@@ -205,6 +223,7 @@
           "Collection: Inshuti",
           "Outfit: " + product.name,
           "Design reference: " + product.images[0],
+          product.price,
           "Preferred colour: " + input.value,
           "Please confirm availability, sizing, and the next steps."
         ].join("\n");
@@ -218,7 +237,9 @@
   function renderDesign(root, collection, designIndex) {
     var file = collection.files[designIndex];
     var fileName = file.split("/").pop();
-    var title = featuredLookNames[fileName] || "Look " + (designIndex + 1);
+    var title = isIshemaLook(collection, file)
+      ? "Ishema"
+      : featuredLookNames[fileName] || "Look " + (designIndex + 1);
     var url = imageUrl(collection, file);
     var related = collection.files.map(function (relatedFile, index) {
       return index === designIndex ? "" : makeCard(collection, relatedFile, index);
@@ -228,7 +249,7 @@
       '<p class="collection-detail__crumb"><a href="../collections.html">Collections</a> / <a href="./' + window.location.pathname.split("/").pop() + '">' + collection.title + '</a> / ' + title + "</p>" +
       '<div class="design-detail">' +
         '<div class="design-detail__visual"><img class="design-detail__image" src="' + url + '" alt="' + collection.title + ", " + title + '" loading="eager" fetchpriority="high" decoding="async"></div>' +
-        '<div class="design-detail__content"><p class="eyebrow">' + collection.title + '</p><h1>' + title + '</h1><p class="lede">This request refers to the exact look shown here. Other designs are listed separately below.</p>' +
+        '<div class="design-detail__content"><p class="eyebrow">' + collection.title + '</p><h1>' + title + '</h1>' + (priceForLook(collection, file) ? '<p class="product-price">' + priceForLook(collection, file) + '</p>' : '') + '<p class="lede">This request refers to the exact look shown here. Other designs are listed separately below.</p>' +
           '<button class="btn btn--solid design-detail__choose" type="button">Choose this look</button>' +
           '<fieldset class="design-detail__colors" hidden><legend>Choose a colour</legend><p class="collection-detail__note">The studio will confirm fabric availability for your chosen colour.</p><div class="color-options">' +
             colors.map(function (color, index) {
@@ -260,9 +281,10 @@
           "Collection: " + collection.title,
           "Look: " + title,
           "Design reference: " + fileName,
+          priceForLook(collection, file),
           "Preferred colour: " + input.value,
           "Please confirm fabric availability and the next steps."
-        ].join("\n");
+        ].filter(Boolean).join("\n");
         orderLink.href = "https://wa.me/250799658607?text=" + encodeURIComponent(message);
         orderLink.hidden = false;
         note.textContent = "Your selected look and colour are included in the WhatsApp message.";

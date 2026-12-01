@@ -51,6 +51,43 @@
       });
     }
 
+    doc.querySelectorAll('a[href*="category=hat"]').forEach(function (link) {
+      link.removeAttribute("href");
+      link.setAttribute("aria-disabled", "true");
+    });
+
+    var shopGrid = doc.querySelector("[data-shop-grid]");
+    var recommendationSection = doc.getElementById("shop-recommendations");
+    var recommendationGrid = recommendationSection && recommendationSection.querySelector("[data-shop-recommendations]");
+    var requestedCategory = new URLSearchParams(window.location.search).get("category");
+    var shopCategoryViews = {
+      jacket: { title: "Jackets", recommendation: "shirt", recommendationTitle: "Recommended shirts" },
+      shirt: { title: "Shirts", recommendation: "t-shirt", recommendationTitle: "Recommended T-shirts" },
+      "t-shirt": { title: "T-shirts", recommendation: "shirt", recommendationTitle: "Recommended shirts" }
+    };
+    var shopCategoryView = shopCategoryViews[requestedCategory];
+    if (shopGrid && recommendationSection && recommendationGrid && shopCategoryView) {
+      var shopCards = Array.prototype.slice.call(shopGrid.querySelectorAll(":scope > .card"));
+      shopCards.forEach(function (card) {
+        var tag = card.querySelector(".card__tag");
+        var category = tag ? tag.textContent.trim().toLowerCase() : "";
+        card.hidden = category !== requestedCategory;
+        if (category !== "jacket" && category !== "shirt" && category !== "t-shirt") return;
+        card.setAttribute("data-shop-category", category);
+        if (category === shopCategoryView.recommendation) {
+          var recommendation = card.cloneNode(true);
+          recommendation.hidden = false;
+          recommendationGrid.appendChild(recommendation);
+        }
+      });
+
+      var shopHeading = doc.querySelector("#shop-products .shop-intro h1");
+      var recommendationHeading = recommendationSection.querySelector("h2");
+      if (shopHeading) shopHeading.textContent = shopCategoryView.title;
+      if (recommendationHeading) recommendationHeading.textContent = shopCategoryView.recommendationTitle;
+      recommendationSection.hidden = recommendationGrid.children.length === 0;
+    }
+
     doc.querySelectorAll("img[src], [data-lazy-background]").forEach(function (element) {
       var sourceAttribute = element.hasAttribute("src") ? "src" : "data-lazy-background";
       var source = element.getAttribute(sourceAttribute);
