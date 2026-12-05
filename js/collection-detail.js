@@ -105,12 +105,17 @@
   };
 
   var colors = [
-    { name: "As pictured", value: "#80776b" },
-    { name: "Ivory", value: "#eee9dc" },
-    { name: "Burgundy", value: "#702f3c" },
-    { name: "Forest green", value: "#315847" },
-    { name: "Custom colour", value: "#5c5c5c" }
+    { name: "Black", value: "#111111" },
+    { name: "White", value: "#ffffff" },
+    { name: "Blue", value: "#2f80ed" },
+    { name: "Navy blue", value: "#172a46" },
+    { name: "Red", value: "#d62d2d" },
+    { name: "Yellow", value: "#f4c430" },
+    { name: "Green", value: "#238b45" },
+    { name: "Dark green", value: "#14532d" }
   ];
+
+  var sizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
   function imageUrl(collection, file) {
     return collection.directory + file.split("/").map(encodeURIComponent).join("/");
@@ -191,8 +196,13 @@
               return '<label class="color-option"><input type="radio" name="color" value="' + color.name + '"><span class="color-option__swatch" style="background:' + color.value + '" aria-hidden="true"></span><span>' + color.name + "</span></label>";
             }).join("") +
           '</div></fieldset>' +
+          '<fieldset class="design-detail__sizes" hidden><legend>Choose a size</legend><div class="size-options">' +
+            sizes.map(function (size) {
+              return '<label class="size-option"><input type="radio" name="size" value="' + size + '"><span>' + size + "</span></label>";
+            }).join("") +
+          '</div></fieldset>' +
           '<a class="btn btn--solid design-detail__order" href="#" target="_blank" rel="noopener" hidden>Continue on WhatsApp <span class="arrow">&rarr;</span></a>' +
-          '<p class="collection-detail__note design-detail__note" aria-live="polite">Choose this outfit, then select a colour to continue to WhatsApp.</p>' +
+          '<p class="collection-detail__note design-detail__note" aria-live="polite">Choose this outfit, then select a colour and size to continue to WhatsApp.</p>' +
         "</div></div>" +
       '<section class="design-suggestions" aria-labelledby="suggestions-title"><div class="section-head"><div><p class="eyebrow">Inshuti collection</p><h2 id="suggestions-title">More outfits</h2></div></div><div class="catalog-grid catalog-grid--suggestions">' + related + "</div></section>" +
       "</div>";
@@ -208,29 +218,40 @@
 
     var chooseButton = root.querySelector(".design-detail__choose");
     var colorFieldset = root.querySelector(".design-detail__colors");
+    var sizeFieldset = root.querySelector(".design-detail__sizes");
     var orderLink = root.querySelector(".design-detail__order");
     var note = root.querySelector(".design-detail__note");
     chooseButton.addEventListener("click", function () {
       colorFieldset.hidden = false;
+      sizeFieldset.hidden = false;
       chooseButton.textContent = "Outfit selected";
       chooseButton.disabled = true;
-      note.textContent = "Now choose a colour to prepare your WhatsApp message.";
+      note.textContent = "Now choose a colour and size to prepare your WhatsApp message.";
     });
-    root.querySelectorAll('input[name="color"]').forEach(function (input) {
-      input.addEventListener("change", function () {
-        var message = [
-          "Hello UMUHETO Creative, I would like to order an outfit.",
-          "Collection: Inshuti",
-          "Outfit: " + product.name,
-          "Design reference: " + product.images[0],
-          product.price,
-          "Preferred colour: " + input.value,
-          "Please confirm availability, sizing, and the next steps."
-        ].join("\n");
-        orderLink.href = "https://wa.me/250799658607?text=" + encodeURIComponent(message);
-        orderLink.hidden = false;
-        note.textContent = "Your selected outfit and colour are included in the WhatsApp message.";
-      });
+    function updateOrderLink() {
+      var selectedColor = root.querySelector('input[name="color"]:checked');
+      var selectedSize = root.querySelector('input[name="size"]:checked');
+      if (!selectedColor || !selectedSize) {
+        orderLink.hidden = true;
+        note.textContent = "Choose both a colour and size to continue to WhatsApp.";
+        return;
+      }
+      var message = [
+        "Hello UMUHETO Creative, I would like to order an outfit.",
+        "Collection: Inshuti",
+        "Outfit: " + product.name,
+        "Design reference: " + product.images[0],
+        product.price,
+        "Preferred colour: " + selectedColor.value,
+        "Size: " + selectedSize.value,
+        "Please confirm availability and the next steps."
+      ].join("\n");
+      orderLink.href = "https://wa.me/250799658607?text=" + encodeURIComponent(message);
+      orderLink.hidden = false;
+      note.textContent = "Your selected outfit, colour, and size are included in the WhatsApp message.";
+    }
+    root.querySelectorAll('input[name="color"], input[name="size"]').forEach(function (input) {
+      input.addEventListener("change", updateOrderLink);
     });
   }
 
@@ -256,39 +277,56 @@
               return '<label class="color-option"><input type="radio" name="color" value="' + color.name + '"><span class="color-option__swatch" style="background:' + color.value + '" aria-hidden="true"></span><span>' + color.name + "</span></label>";
             }).join("") +
           '</div></fieldset>' +
+          '<fieldset class="design-detail__sizes" hidden><legend>Choose a size</legend><div class="size-options">' +
+            sizes.map(function (size) {
+              return '<label class="size-option"><input type="radio" name="size" value="' + size + '"><span>' + size + "</span></label>";
+            }).join("") +
+          '</div></fieldset>' +
           '<a class="btn btn--solid design-detail__order" href="#" target="_blank" rel="noopener" hidden>Continue on WhatsApp <span class="arrow">&rarr;</span></a>' +
-          '<p class="collection-detail__note design-detail__note" aria-live="polite">Choose this look, then select a colour to continue to WhatsApp.</p>' +
+          '<p class="collection-detail__note design-detail__note" aria-live="polite">Choose this look, then select a colour and size to continue to WhatsApp.</p>' +
         "</div></div>" +
       '<section class="design-suggestions" aria-labelledby="suggestions-title"><div class="section-head"><div><p class="eyebrow">More from ' + collection.title + '</p><h2 id="suggestions-title">Other looks in this collection</h2></div></div><div class="catalog-grid catalog-grid--suggestions">' + related + "</div></section>" +
       "</div>";
 
     var chooseButton = root.querySelector(".design-detail__choose");
     var colorFieldset = root.querySelector(".design-detail__colors");
+    var sizeFieldset = root.querySelector(".design-detail__sizes");
     var orderLink = root.querySelector(".design-detail__order");
     var note = root.querySelector(".design-detail__note");
 
     chooseButton.addEventListener("click", function () {
       colorFieldset.hidden = false;
+      sizeFieldset.hidden = false;
       chooseButton.textContent = "Look selected";
       chooseButton.disabled = true;
-      note.textContent = "Now choose a colour to prepare your WhatsApp message.";
+      note.textContent = "Now choose a colour and size to prepare your WhatsApp message.";
     });
 
-    root.querySelectorAll('input[name="color"]').forEach(function (input) {
-      input.addEventListener("change", function () {
-        var message = [
-          "Hello UMUHETO Creative, I would like to order a look.",
-          "Collection: " + collection.title,
-          "Look: " + title,
-          "Design reference: " + fileName,
-          priceForLook(collection, file),
-          "Preferred colour: " + input.value,
-          "Please confirm fabric availability and the next steps."
-        ].filter(Boolean).join("\n");
-        orderLink.href = "https://wa.me/250799658607?text=" + encodeURIComponent(message);
-        orderLink.hidden = false;
-        note.textContent = "Your selected look and colour are included in the WhatsApp message.";
-      });
+    function updateOrderLink() {
+      var selectedColor = root.querySelector('input[name="color"]:checked');
+      var selectedSize = root.querySelector('input[name="size"]:checked');
+      if (!selectedColor || !selectedSize) {
+        orderLink.hidden = true;
+        note.textContent = "Choose both a colour and size to continue to WhatsApp.";
+        return;
+      }
+      var message = [
+        "Hello UMUHETO Creative, I would like to order a look.",
+        "Collection: " + collection.title,
+        "Look: " + title,
+        "Design reference: " + fileName,
+        priceForLook(collection, file),
+        "Preferred colour: " + selectedColor.value,
+        "Size: " + selectedSize.value,
+        "Please confirm fabric availability and the next steps."
+      ].filter(Boolean).join("\n");
+      orderLink.href = "https://wa.me/250799658607?text=" + encodeURIComponent(message);
+      orderLink.hidden = false;
+      note.textContent = "Your selected look, colour, and size are included in the WhatsApp message.";
+    }
+
+    root.querySelectorAll('input[name="color"], input[name="size"]').forEach(function (input) {
+      input.addEventListener("change", updateOrderLink);
     });
   }
 
