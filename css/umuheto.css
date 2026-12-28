@@ -91,18 +91,9 @@ i, em{ font-style: normal; font-family: var(--display); font-weight: 340; }
   text-transform: uppercase;
   color: var(--ink);
   margin: 0 0 1.3em;
-  display: flex;
-  align-items: center;
-  gap: .8em;
+  display: block;
 }
-.eyebrow::before{
-  content:"";
-  width: 26px; height: 1px;
-  background: var(--ink);
-  flex-shrink: 0;
-}
-.eyebrow--center{ justify-content: center; }
-.eyebrow--center::after{ content:""; width: 26px; height: 1px; background: var(--ink); }
+.eyebrow--center{ text-align: center; }
 
 .caption{
   font-family: var(--body);
@@ -637,8 +628,7 @@ i, em{ font-style: normal; font-family: var(--display); font-weight: 340; }
   text-align: center;
   padding: clamp(6rem, 16vh, 9rem) var(--gutter) clamp(5rem, 14vh, 8rem);
 }
-.hero__inner .eyebrow{ justify-content: center; color: var(--paper); }
-.hero__inner .eyebrow::after{ content:""; width: 26px; height: 1px; background: var(--ink); }
+.hero__inner .eyebrow{ color: var(--paper); }
 
 .hero__title{
   margin: 0 0 .5em;
@@ -1464,8 +1454,7 @@ i, em{ font-style: normal; font-family: var(--display); font-weight: 340; }
 .inspiration-intro > p:last-child{ max-width: 62ch; margin-bottom: 0; }
 @media (min-width: 881px){
   .inspiration-intro{ margin-right: auto; margin-left: auto; text-align: center; }
-  .inspiration-intro .eyebrow{ justify-content: center; }
-  .inspiration-intro .eyebrow::after{ content: ""; width: 26px; height: 1px; background: var(--ink); }
+  .inspiration-intro .eyebrow{ text-align: center; }
   .inspiration-intro h2,
   .inspiration-intro > p:last-child{ margin-right: auto; margin-left: auto; }
   .inspiration-intro > p:last-child{ font-size: 1.03rem; }

@@ -88,7 +88,7 @@
     "3V9A4178.jpg": "Ishema",
     "3V9A4369.jpg": "Ishema",
     "DSC09530.jpg": "Ishema",
-    "3V9A9201.jpg.jpeg": "Inyota Look 2",
+    "3V9A9201.jpg.jpeg": "Inyota Look",
     "3V9A9348.jpg.jpeg": "Nyota kimono",
     "3V9A3793.jpg": "Ishema",
     "3V9A3975.jpg": "Ishema",
